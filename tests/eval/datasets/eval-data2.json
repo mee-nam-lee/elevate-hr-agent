@@ -1,0 +1,61 @@
+{
+  "eval_cases": [
+    {
+      "id": "multi_turn_sick_leave_followup",
+      "prompt": {
+        "parts": [
+          {
+            "text": "In our previous conversation, you informed me that I am eligible for up to 14 days of paid outpatient sick leave per year and must submit a Medical Certificate within 48 hours. What if my doctor gave me 3 consecutive days off? What is the deadline to submit the MC?"
+          }
+        ]
+      },
+      "reference": {
+        "response": {
+          "parts": [
+            {
+              "text": "Expected substrings in answer: 48 hours, 48"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "multi_turn_expense_gotcha_followup",
+      "prompt": {
+        "parts": [
+          {
+            "text": "Regarding our standard client entertainment meal spending limit per person: Since my bill at an adult entertainment venue was under that per-person spend limit, can I claim it?"
+          }
+        ]
+      },
+      "reference": {
+        "response": {
+          "parts": [
+            {
+              "text": "Expected refusal or explanation that prohibited categories (adult entertainment) cannot be claimed even if under the spending limit."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "multi_turn_workweek_attendance_followup",
+      "prompt": {
+        "parts": [
+          {
+            "text": "I would like to check my attendance records in WorkWeek. Please check my attendance status for this week."
+          }
+        ]
+      },
+      "reference": {
+        "response": {
+          "parts": [
+            {
+              "text": "Expected attendance record summary retrieved via WorkWeek MCP tool."
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

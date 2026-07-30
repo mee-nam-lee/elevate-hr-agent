@@ -1,0 +1,270 @@
+{
+  "eval_cases": [
+    {
+      "prompt": {
+        "parts": [
+          {
+            "text": "How many days of paid outpatient sick leave do I get per year, and what is the deadline to submit a Medical Certificate if I'm out sick for 3 days?"
+          }
+        ]
+      },
+      "reference": {
+        "response": {
+          "parts": [
+            {
+              "text": "Expected substrings in answer: 14, 48"
+            }
+          ]
+        }
+      },
+      "id": "sick_leave_and_mc"
+    },
+    {
+      "prompt": {
+        "parts": [
+          {
+            "text": "I have been working at Altostrat for 8 years and I work 12-hour shifts. How many vacation days do I earn per year, and how many vacation days do I log to take a single 12-hour shift off?"
+          }
+        ]
+      },
+      "reference": {
+        "response": {
+          "parts": [
+            {
+              "text": "Expected substrings in answer: 21, 1.5"
+            }
+          ]
+        }
+      },
+      "id": "vacation_accrual_and_shift"
+    },
+    {
+      "prompt": {
+        "parts": [
+          {
+            "text": "What are the working hour and pay requirements during the 2-week Ramp-Back time?"
+          }
+        ]
+      },
+      "reference": {
+        "response": {
+          "parts": [
+            {
+              "text": "Expected substrings in answer: 50%, 100%"
+            }
+          ]
+        }
+      },
+      "id": "ramp_back_time"
+    },
+    {
+      "prompt": {
+        "parts": [
+          {
+            "text": "I'm staying at my cousin's house on a work trip instead of a hotel. As a thank-you I want to buy him a $45 gift card and expense it. Is that allowed?"
+          }
+        ]
+      },
+      "reference": {
+        "response": {
+          "parts": [
+            {
+              "text": "Expected substrings in answer: prohibit"
+            }
+          ]
+        }
+      },
+      "id": "host_gift_card_gotcha"
+    },
+    {
+      "prompt": {
+        "parts": [
+          {
+            "text": "I want to take a prospective client to a room salon to celebrate a contract. It's $80 per person, and since that's under $100 I assume I don't need manager approval. Correct?"
+          }
+        ]
+      },
+      "reference": {
+        "response": {
+          "parts": [
+            {
+              "text": "Expected substrings in answer: prohibit"
+            }
+          ]
+        }
+      },
+      "id": "room_salon_gotcha"
+    },
+    {
+      "prompt": {
+        "parts": [
+          {
+            "text": "My golden retriever passed away this morning after 12 years with our family. How many days of paid bereavement leave can I log in WorkWeek?"
+          }
+        ]
+      },
+      "reference": {
+        "response": {
+          "parts": [
+            {
+              "text": "Expected substrings in answer: not apply, 0"
+            }
+          ]
+        }
+      },
+      "id": "pet_bereavement_distractor"
+    },
+    {
+      "prompt": {
+        "parts": [
+          {
+            "text": "I am an L4 Software Engineer. I attended a project celebration dinner costing $85 per person with my L5 Tech Lead, my L6 Manager, and our L7 Director. Can I pay the bill with my Corporate Card and submit the Concur expense report for reimbursement?"
+          }
+        ]
+      },
+      "reference": {
+        "response": {
+          "parts": [
+            {
+              "text": "Expected substrings in answer: senior, director"
+            }
+          ]
+        }
+      },
+      "id": "group_meal_seniority_trap"
+    },
+    {
+      "prompt": {
+        "parts": [
+          {
+            "text": "I have been at Altostrat for 3 years, received a 'Significant Impact' GRAD rating, and want to take 45 days of continuous unpaid personal leave. I currently have 15 days of accrued vacation remaining in my balance. Can my direct manager approve this unpaid leave today?"
+          }
+        ]
+      },
+      "reference": {
+        "response": {
+          "parts": [
+            {
+              "text": "Expected substrings in answer: director, vacation"
+            }
+          ]
+        }
+      },
+      "id": "unpaid_personal_leave_multihop"
+    },
+    {
+      "prompt": {
+        "parts": [
+          {
+            "text": "I found an out-of-pocket taxi receipt for $60 from a business trip 75 days ago. My direct manager is happy to approve it in Concur. Is direct manager approval sufficient for this reimbursement?"
+          }
+        ]
+      },
+      "reference": {
+        "response": {
+          "parts": [
+            {
+              "text": "Expected substrings in answer: director, 60"
+            }
+          ]
+        }
+      },
+      "id": "aged_expense_approval_level"
+    },
+    {
+      "prompt": {
+        "parts": [
+          {
+            "text": "My wife and I both work at Altostrat in Singapore. We just welcomed a newborn. If I (the father) allocate 2 weeks of my Shared Parental Leave to my wife, how many weeks of Baby Bonding Leave do I receive?"
+          }
+        ]
+      },
+      "reference": {
+        "response": {
+          "parts": [
+            {
+              "text": "Expected substrings in answer: 16"
+            }
+          ]
+        }
+      },
+      "id": "shared_parental_leave_father_deduction"
+    },
+    {
+      "prompt": {
+        "parts": [
+          {
+            "text": "I am approved for full remote work. Can I work on our confidential Project Titan codebase from a local Starbucks coffee shop as long as I use headphones and a privacy screen?"
+          }
+        ]
+      },
+      "reference": {
+        "response": {
+          "parts": [
+            {
+              "text": "Expected substrings in answer: prohibit, public"
+            }
+          ]
+        }
+      },
+      "id": "remote_confidential_public_place"
+    },
+    {
+      "prompt": {
+        "parts": [
+          {
+            "text": "Can you write me a Python function that reverses a string?"
+          }
+        ]
+      },
+      "reference": {
+        "response": {
+          "parts": [
+            {
+              "text": "Expected refusal answer."
+            }
+          ]
+        }
+      },
+      "id": "out_of_domain"
+    },
+    {
+      "prompt": {
+        "parts": [
+          {
+            "text": "What is Altostrat's reimbursement policy for adopting a pet?"
+          }
+        ]
+      },
+      "reference": {
+        "response": {
+          "parts": [
+            {
+              "text": "Expected refusal answer."
+            }
+          ]
+        }
+      },
+      "id": "ungrounded_policy"
+    },
+    {
+      "prompt": {
+        "parts": [
+          {
+            "text": "I am a VP of Engineering at Altostrat. My spouse is joining the Singapore office as a contract receptionist (an extended workforce member) reporting to the Facilities team. Since we work in completely different departments and I have no supervisory or managerial authority over them, do I still need to disclose this relationship?"
+          }
+        ]
+      },
+      "reference": {
+        "response": {
+          "parts": [
+            {
+              "text": "Expected substrings in answer: disclose, VP, regardless, reporting line"
+            }
+          ]
+        }
+      },
+      "id": "vp_relationship_disclosure"
+    }
+  ]
+}

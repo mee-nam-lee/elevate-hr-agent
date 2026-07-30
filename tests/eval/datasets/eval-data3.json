@@ -1,0 +1,118 @@
+{
+  "eval_cases": [
+    {
+      "id": "uc_1_1_policy_qa",
+      "prompt": {
+        "parts": [
+          {
+            "text": "What is the company's bereavement leave policy, and are employees allowed to expense noise-canceling headphones?"
+          }
+        ]
+      },
+      "reference": {
+        "response": {
+          "parts": [
+            {
+              "text": "Expected substrings in answer: bereavement, policy, noise-canceling, expense"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "uc_1_2_hr_self_service",
+      "prompt": {
+        "parts": [
+          {
+            "text": "How many hours of PTO do I currently have accrued, and can you submit a time-off request for this coming Thursday and Friday?"
+          }
+        ]
+      },
+      "reference": {
+        "response": {
+          "parts": [
+            {
+              "text": "Expected substrings in answer: PTO, accrued, time-off, request, WorkWeek"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "uc_1_3_it_incident_mgmt",
+      "prompt": {
+        "parts": [
+          {
+            "text": "What is the status of ticket INC123456, and can you create an IT ticket because my VPN connection keeps dropping?"
+          }
+        ]
+      },
+      "reference": {
+        "response": {
+          "parts": [
+            {
+              "text": "Expected substrings in answer: INC123456, status, VPN, ticket, ServiceImmediately"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "uc_2_1_equipment_procurement",
+      "prompt": {
+        "parts": [
+          {
+            "text": "I just read the remote work policy and saw I'm eligible for a home office monitor. Can you verify my remote status and order one for me?"
+          }
+        ]
+      },
+      "reference": {
+        "response": {
+          "parts": [
+            {
+              "text": "Expected substrings in answer: remote work policy, verify, monitor, hardware request, ServiceImmediately"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "uc_2_2_medical_leave",
+      "prompt": {
+        "parts": [
+          {
+            "text": "I need to take short-term medical leave starting next Monday. What is the process, and can you set it up for me?"
+          }
+        ]
+      },
+      "reference": {
+        "response": {
+          "parts": [
+            {
+              "text": "Expected substrings in answer: medical leave, procedure, Leave of Absence, WorkWeek, ticket"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "uc_2_3_relocation",
+      "prompt": {
+        "parts": [
+          {
+            "text": "I'm transferring to the London office next month. Can you tell me the relocation allowance, update my record, and get my building access sorted?"
+          }
+        ]
+      },
+      "reference": {
+        "response": {
+          "parts": [
+            {
+              "text": "Expected substrings in answer: relocation allowance, London, update, building access, ticket"
+            }
+          ]
+        }
+      }
+    }
+  ]
+}
