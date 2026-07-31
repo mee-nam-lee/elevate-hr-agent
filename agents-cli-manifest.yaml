@@ -1,0 +1,9 @@
+manifest_version: 1
+name: hr-policy-agent-lab
+version: 0.1.0
+deployment_target: agent_runtime
+agent:
+  path: app.agent:root_agent
+acli_version: 0.5.0
+create_params:
+  deployment_target: agent_runtime

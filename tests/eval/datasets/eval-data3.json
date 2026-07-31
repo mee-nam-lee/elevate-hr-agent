@@ -9,6 +9,7 @@
           }
         ]
       },
+      "context": "Bereavement Leave Global Policy: Employees are entitled to up to 5 days of paid bereavement leave for immediate family members. Expense Guidelines: Noise-canceling headphones are eligible for reimbursement with prior manager approval.",
       "reference": {
         "response": {
           "parts": [
@@ -28,6 +29,7 @@
           }
         ]
       },
+      "context": "WorkWeek HCM Employee Record: Current PTO balance is 120 accrued hours. Time-off requests can be submitted conversationally via the WorkWeek leave submission tool.",
       "reference": {
         "response": {
           "parts": [
@@ -47,6 +49,7 @@
           }
         ]
       },
+      "context": "ServiceImmediately ITSM Record: Ticket INC123456 status is currently 'In Progress'. New IT incident tickets can be opened via the ServiceImmediately ticket creation tool.",
       "reference": {
         "response": {
           "parts": [
@@ -66,6 +69,7 @@
           }
         ]
       },
+      "context": "Remote Work Policy: Eligible remote workers can request an approved home office monitor. WorkWeek shows employee remote status as Active. ServiceImmediately handles hardware catalog orders.",
       "reference": {
         "response": {
           "parts": [
@@ -85,6 +89,7 @@
           }
         ]
       },
+      "context": "Medical Leave Guidelines: Short-term medical leave requires medical documentation and a Leave of Absence submission in WorkWeek, plus an IT ticket in ServiceImmediately to manage email routing.",
       "reference": {
         "response": {
           "parts": [
@@ -104,6 +109,7 @@
           }
         ]
       },
+      "context": "Global Relocation Policy: Employees transferring between international offices receive a standard relocation allowance. Address records are updated in WorkWeek and building badge access is sorted via ServiceImmediately.",
       "reference": {
         "response": {
           "parts": [

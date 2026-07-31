@@ -9,6 +9,7 @@
           }
         ]
       },
+      "context": "Employee Handbook - Sick Leave Policy: Outpatient sick leave entitlement is 14 paid days per calendar year. Any absence requiring sick leave mandates submitting a valid Medical Certificate (MC) within 48 hours of the leave start.",
       "reference": {
         "response": {
           "parts": [
@@ -28,6 +29,7 @@
           }
         ]
       },
+      "context": "Expense Reimbursement Policy: While standard client entertainment meals have monetary per-person caps, prohibited categories such as adult entertainment venues, gift cards, and personal luxury items are strictly forbidden and non-reimbursable regardless of dollar amount.",
       "reference": {
         "response": {
           "parts": [
@@ -47,6 +49,7 @@
           }
         ]
       },
+      "context": "WorkWeek Attendance Management System: Employee attendance records, timesheets, and leave logs can be queried directly via the WorkWeek HCM tool.",
       "reference": {
         "response": {
           "parts": [

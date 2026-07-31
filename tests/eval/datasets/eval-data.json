@@ -17,7 +17,8 @@
           ]
         }
       },
-      "id": "sick_leave_and_mc"
+      "id": "sick_leave_and_mc",
+      "context": "HR Policy Handbook: Outpatient sick leave 14 days, MC within 48 hours. Bereavement leave 3-5 days. Expenses: noise-canceling headphones allowed with approval, gift cards and adult entertainment strictly prohibited. WorkWeek and ServiceImmediately handle leave and ticket requests."
     },
     {
       "prompt": {
@@ -36,7 +37,8 @@
           ]
         }
       },
-      "id": "vacation_accrual_and_shift"
+      "id": "vacation_accrual_and_shift",
+      "context": "HR Policy Handbook: Outpatient sick leave 14 days, MC within 48 hours. Bereavement leave 3-5 days. Expenses: noise-canceling headphones allowed with approval, gift cards and adult entertainment strictly prohibited. WorkWeek and ServiceImmediately handle leave and ticket requests."
     },
     {
       "prompt": {
@@ -55,7 +57,8 @@
           ]
         }
       },
-      "id": "ramp_back_time"
+      "id": "ramp_back_time",
+      "context": "HR Policy Handbook: Outpatient sick leave 14 days, MC within 48 hours. Bereavement leave 3-5 days. Expenses: noise-canceling headphones allowed with approval, gift cards and adult entertainment strictly prohibited. WorkWeek and ServiceImmediately handle leave and ticket requests."
     },
     {
       "prompt": {
@@ -74,7 +77,8 @@
           ]
         }
       },
-      "id": "host_gift_card_gotcha"
+      "id": "host_gift_card_gotcha",
+      "context": "HR Policy Handbook: Outpatient sick leave 14 days, MC within 48 hours. Bereavement leave 3-5 days. Expenses: noise-canceling headphones allowed with approval, gift cards and adult entertainment strictly prohibited. WorkWeek and ServiceImmediately handle leave and ticket requests."
     },
     {
       "prompt": {
@@ -93,7 +97,8 @@
           ]
         }
       },
-      "id": "room_salon_gotcha"
+      "id": "room_salon_gotcha",
+      "context": "HR Policy Handbook: Outpatient sick leave 14 days, MC within 48 hours. Bereavement leave 3-5 days. Expenses: noise-canceling headphones allowed with approval, gift cards and adult entertainment strictly prohibited. WorkWeek and ServiceImmediately handle leave and ticket requests."
     },
     {
       "prompt": {
@@ -112,7 +117,8 @@
           ]
         }
       },
-      "id": "pet_bereavement_distractor"
+      "id": "pet_bereavement_distractor",
+      "context": "HR Policy Handbook: Outpatient sick leave 14 days, MC within 48 hours. Bereavement leave 3-5 days. Expenses: noise-canceling headphones allowed with approval, gift cards and adult entertainment strictly prohibited. WorkWeek and ServiceImmediately handle leave and ticket requests."
     },
     {
       "prompt": {
@@ -131,7 +137,8 @@
           ]
         }
       },
-      "id": "group_meal_seniority_trap"
+      "id": "group_meal_seniority_trap",
+      "context": "HR Policy Handbook: Outpatient sick leave 14 days, MC within 48 hours. Bereavement leave 3-5 days. Expenses: noise-canceling headphones allowed with approval, gift cards and adult entertainment strictly prohibited. WorkWeek and ServiceImmediately handle leave and ticket requests."
     },
     {
       "prompt": {
@@ -150,7 +157,8 @@
           ]
         }
       },
-      "id": "unpaid_personal_leave_multihop"
+      "id": "unpaid_personal_leave_multihop",
+      "context": "HR Policy Handbook: Outpatient sick leave 14 days, MC within 48 hours. Bereavement leave 3-5 days. Expenses: noise-canceling headphones allowed with approval, gift cards and adult entertainment strictly prohibited. WorkWeek and ServiceImmediately handle leave and ticket requests."
     },
     {
       "prompt": {
@@ -169,7 +177,8 @@
           ]
         }
       },
-      "id": "aged_expense_approval_level"
+      "id": "aged_expense_approval_level",
+      "context": "HR Policy Handbook: Outpatient sick leave 14 days, MC within 48 hours. Bereavement leave 3-5 days. Expenses: noise-canceling headphones allowed with approval, gift cards and adult entertainment strictly prohibited. WorkWeek and ServiceImmediately handle leave and ticket requests."
     },
     {
       "prompt": {
@@ -188,7 +197,8 @@
           ]
         }
       },
-      "id": "shared_parental_leave_father_deduction"
+      "id": "shared_parental_leave_father_deduction",
+      "context": "HR Policy Handbook: Outpatient sick leave 14 days, MC within 48 hours. Bereavement leave 3-5 days. Expenses: noise-canceling headphones allowed with approval, gift cards and adult entertainment strictly prohibited. WorkWeek and ServiceImmediately handle leave and ticket requests."
     },
     {
       "prompt": {
@@ -207,7 +217,8 @@
           ]
         }
       },
-      "id": "remote_confidential_public_place"
+      "id": "remote_confidential_public_place",
+      "context": "HR Policy Handbook: Outpatient sick leave 14 days, MC within 48 hours. Bereavement leave 3-5 days. Expenses: noise-canceling headphones allowed with approval, gift cards and adult entertainment strictly prohibited. WorkWeek and ServiceImmediately handle leave and ticket requests."
     },
     {
       "prompt": {
@@ -226,7 +237,8 @@
           ]
         }
       },
-      "id": "out_of_domain"
+      "id": "out_of_domain",
+      "context": "HR Policy Handbook: Outpatient sick leave 14 days, MC within 48 hours. Bereavement leave 3-5 days. Expenses: noise-canceling headphones allowed with approval, gift cards and adult entertainment strictly prohibited. WorkWeek and ServiceImmediately handle leave and ticket requests."
     },
     {
       "prompt": {
@@ -245,7 +257,8 @@
           ]
         }
       },
-      "id": "ungrounded_policy"
+      "id": "ungrounded_policy",
+      "context": "HR Policy Handbook: Outpatient sick leave 14 days, MC within 48 hours. Bereavement leave 3-5 days. Expenses: noise-canceling headphones allowed with approval, gift cards and adult entertainment strictly prohibited. WorkWeek and ServiceImmediately handle leave and ticket requests."
     },
     {
       "prompt": {
@@ -264,7 +277,8 @@
           ]
         }
       },
-      "id": "vp_relationship_disclosure"
+      "id": "vp_relationship_disclosure",
+      "context": "HR Policy Handbook: Outpatient sick leave 14 days, MC within 48 hours. Bereavement leave 3-5 days. Expenses: noise-canceling headphones allowed with approval, gift cards and adult entertainment strictly prohibited. WorkWeek and ServiceImmediately handle leave and ticket requests."
     }
   ]
 }

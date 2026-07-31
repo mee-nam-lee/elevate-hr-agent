@@ -1,0 +1,41 @@
+[project]
+name = "hr-policy-agent-lab"
+version = "0.1.0"
+description = "HR Policy Agent Lab — build one agent two ways: Vertex AI Search RAG vs Google Open Knowledge Format (OKF)."
+requires-python = ">=3.11, <3.14"
+dependencies = [
+    "google-adk[gcp,eval]>=2.0.0,<3.0.0",
+    "google-cloud-discoveryengine",
+    "google-cloud-storage",
+    "google-cloud-aiplatform==1.162.0",
+    "mcp==1.29.0",
+    "mcp-types==2.0.0",
+    "pydantic-settings==2.14.2",
+    "sse-starlette==3.4.6",
+    "pandas==3.0.5",
+    "tqdm",
+    "nest-asyncio",
+    "fsspec",
+    "gcsfs>=2024.11.0",
+    "python-dotenv>=1.0.0",
+    "pyyaml",
+    "pypdf",
+    "google-cloud-logging>=3.12.0,<4.0.0",
+    "opentelemetry-instrumentation-google-genai>=0.1.0,<1.0.0",
+    "protobuf>=6.31.1,<7.0.0",
+]
+
+[project.optional-dependencies]
+lint = [
+    "ruff>=0.5.0",
+    "mypy>=1.10.0",
+    "codespell>=2.3.0",
+]
+eval = []
+
+
+
+# This is an application, not a library — don't try to build/install the repo
+# itself; uv just manages the environment and its dependencies.
+[tool.uv]
+package = false

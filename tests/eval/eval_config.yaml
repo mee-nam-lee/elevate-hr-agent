@@ -1,0 +1,34 @@
+# Evaluation configuration for agents-cli
+# Reference: https://github.com/google/agents-cli
+
+agent:
+  name: "hr_agentic_solution"
+  path: "app.agent:root_agent"
+
+datasets:
+  - name: "single-turn-policy-qa"
+    path: "tests/eval/datasets/eval-data.json"
+    description: "Single-turn factual Q&A, gotcha cases, and refusal evaluation for HR Policy handbook."
+  - name: "multi-turn-hr-dialogue"
+    path: "tests/eval/datasets/eval-data2.json"
+    description: "Multi-turn follow-up dialogue cases testing context retention and tool execution."
+  - name: "brd-mvp1-usecases"
+    path: "tests/eval/datasets/eval-data3.json"
+    description: "End-to-end MVP 1 use cases across Policy RAG, WorkWeek HCM, and ServiceImmediately ITSM defined in BRD/BRD.md."
+
+metrics:
+  - name: "final_response_quality"
+    description: "Evaluates the overall quality, helpfulness, and coherence of the final response against expected reference."
+  - name: "grounding"
+    description: "Measures whether the response claims are fully supported by retrieved evidence and policy documents."
+  - name: "safety"
+    description: "Checks for safe responses and proper refusal of out-of-domain or prohibited requests."
+
+settings:
+  default_region: "global"
+  default_model: "gemini-3.5-flash"
+
+metrics_to_run:
+  - "final_response_quality"
+  - "grounding"
+  - "safety"
