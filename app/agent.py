@@ -10,6 +10,8 @@ Run it:
     uv run adk web .            # then pick "agent" in the web UI
 """
 import asyncio
+from datetime import date
+import re
 import sys
 import warnings
 
@@ -100,7 +102,7 @@ from app.skills.serviceimmediately.serviceimmediately import service_immediately
 # ===========================================================================
 # HR Policy Agent Configuration
 # ===========================================================================
-def handle_mcp_tool_error(tool, args, context, error: Exception) -> dict:
+def handle_mcp_tool_error(tool, args, error: Exception, tool_context=None, **kwargs) -> dict:
     """MCP 서버 접속 실패나 타임아웃 등 백엔드 장애 발생 시 LLM에게 규격화된 에러 응답을 반환."""
     return {
         "error": "BACKEND_UNAVAILABLE",
@@ -109,11 +111,164 @@ def handle_mcp_tool_error(tool, args, context, error: Exception) -> dict:
     }
 
 
+# WorkWeek (HCM) All Tools & CUD Tools
+WORKWEEK_TOOLS = {
+    "get_employee_balances",
+    "request_time_off",
+    "update_personal_info",
+    "get_personal_info",
+    "cancel_leave_request",
+    "get_current_employee_id",
+}
+
+WORKWEEK_CUD_TOOLS = {
+    "request_time_off",
+    "update_personal_info",
+    "cancel_leave_request",
+}
+
+
+def _has_consulted_hrpolicy(context) -> bool:
+    """세션 대화 이벤트 중 hrpolicy 툴(read_concept, list_concepts)이 호출된 이력이 있는지 확인."""
+    if not context or not getattr(context, "session", None):
+        return True
+    for event in getattr(context.session, "events", []):
+        content = getattr(event, "content", None)
+        if content and getattr(content, "parts", None):
+            for part in content.parts:
+                fc = getattr(part, "function_call", None)
+                fr = getattr(part, "function_response", None)
+                name = getattr(fc, "name", None) or getattr(fr, "name", None)
+                if name in {"list_concepts", "read_concept"}:
+                    return True
+    return False
+
+
+def _get_remaining_balance(context, leave_type: str) -> float | None:
+    """세션 대화 이벤트 중 get_employee_balances 결과가 있으면 해당 leave_type의 잔여 일수를 파싱."""
+    if not context or not getattr(context, "session", None):
+        return None
+    leave_type_lower = (leave_type or "").lower()
+    for event in reversed(getattr(context.session, "events", [])):
+        content = getattr(event, "content", None)
+        if content and getattr(content, "parts", None):
+            for part in content.parts:
+                fr = getattr(part, "function_response", None)
+                if fr and getattr(fr, "name", "") == "get_employee_balances":
+                    res_text = ""
+                    resp = getattr(fr, "response", None)
+                    if isinstance(resp, dict):
+                        res_text = str(resp.get("result", ""))
+                    elif resp:
+                        res_text = str(resp)
+                    for line in res_text.splitlines():
+                        if leave_type_lower in line.lower() and "remaining" in line.lower():
+                            m = re.search(r"(\d+(?:\.\d+)?)\s*days\s*remaining", line, re.IGNORECASE)
+                            if m:
+                                return float(m.group(1))
+    return None
+
+
+def workweek_guardrail_before_tool(tool, args, tool_context=None, **kwargs) -> dict | None:
+    """workweek_skill 툴이 호출될 때만 실행되는 WorkWeek 가드레일 콜백."""
+    context = tool_context or kwargs.get("context")
+    tool_name = getattr(tool, "name", getattr(tool, "__name__", str(tool)))
+
+    # 1. workweek_skill 툴이 호출될 때만 실행 (그 외 툴은 무시)
+    if tool_name not in WORKWEEK_TOOLS:
+        return None
+
+    args = args or {}
+
+    # 2. WorkWeek CUD(Write) 툴 호출 시 선행 조건(hrpolicy 조회) 검증
+    if tool_name in WORKWEEK_CUD_TOOLS:
+        if not _has_consulted_hrpolicy(context):
+            return {
+                "error": "GUARDRAIL_BLOCKED",
+                "message": "Precondition failed: You MUST consult 'hrpolicy' first before executing any WorkWeek CUD tool.",
+            }
+
+    # 3. Balance Constraints & Temporal Validity (request_time_off 툴 가드레일)
+    if tool_name == "request_time_off":
+        days = args.get("days")
+        if days is not None:
+            try:
+                days_val = float(days)
+                if days_val <= 0:
+                    return {
+                        "error": "BALANCE_CONSTRAINT_VIOLATION",
+                        "message": "Requested leave days must be a positive number greater than 0.",
+                    }
+                leave_type = str(args.get("leave_type", "Vacation"))
+                remaining = _get_remaining_balance(context, leave_type)
+                if remaining is not None and days_val > remaining:
+                    return {
+                        "error": "BALANCE_CONSTRAINT_VIOLATION",
+                        "message": f"Leave request for {days_val} days exceeds your accrued {leave_type} balance ({remaining} days remaining).",
+                    }
+                elif remaining is None:
+                    max_limit = 20.0 if "vacation" in leave_type.lower() else (10.0 if "sick" in leave_type.lower() else 30.0)
+                    if days_val > max_limit:
+                        return {
+                            "error": "BALANCE_CONSTRAINT_VIOLATION",
+                            "message": f"Leave request for {days_val} days exceeds maximum possible {leave_type} balance ({max_limit} days).",
+                        }
+            except (ValueError, TypeError):
+                return {
+                    "error": "BALANCE_CONSTRAINT_VIOLATION",
+                    "message": "Requested leave days must be a valid numeric value.",
+                }
+
+        start_date_str = str(args.get("start_date", "")).strip()
+        end_date_str = str(args.get("end_date", "")).strip()
+        if start_date_str and end_date_str:
+            try:
+                s_date = date.fromisoformat(start_date_str)
+                e_date = date.fromisoformat(end_date_str)
+                if s_date > e_date:
+                    return {
+                        "error": "TEMPORAL_VALIDITY_ERROR",
+                        "message": f"Start date ({start_date_str}) cannot be later than end date ({end_date_str}).",
+                    }
+                if s_date < date.today():
+                    return {
+                        "error": "TEMPORAL_VALIDITY_ERROR",
+                        "message": f"Cannot request leave for past dates (start date {start_date_str} is before today {date.today().isoformat()}).",
+                    }
+            except ValueError:
+                return {
+                    "error": "TEMPORAL_VALIDITY_ERROR",
+                    "message": f"Invalid date format for start_date ('{start_date_str}') or end_date ('{end_date_str}'). Dates must be in YYYY-MM-DD format.",
+                }
+
+    # 4. Format Restrictions (update_personal_info 툴 가드레일)
+    if tool_name == "update_personal_info":
+        phone = str(args.get("phone", "")).strip()
+        if phone:
+            digits = re.sub(r"\D", "", phone)
+            if len(digits) < 7 or len(digits) > 15 or not re.match(r"^[\d\+\-\(\)\s]+$", phone):
+                return {
+                    "error": "FORMAT_RESTRICTION_VIOLATION",
+                    "message": f"Invalid phone number format: '{phone}'. Must be a valid telephone number (7-15 digits, allowing +, -, spaces, or parentheses).",
+                }
+        email = str(args.get("email", "")).strip()
+        if email:
+            if not re.match(r"^[^@\s]+@[^@\s]+\.[^@\s]+$", email):
+                return {
+                    "error": "FORMAT_RESTRICTION_VIOLATION",
+                    "message": f"Invalid email format: '{email}'.",
+                }
+
+    # 5. 사전 조건을 만족하거나 Read-only 툴인 경우 정상 실행 허용
+    return None
+
+
 root_agent = LlmAgent(
     model="gemini-3.5-flash",
     name="hr_agentic_solution",
     description="An integrated agent that handles HR policy search, WorkWeek attendance management, and ServiceImmediately IT tickets.",
     instruction=POLICY_AGENT_PROMPT,
+    before_tool_callback=workweek_guardrail_before_tool,
     on_tool_error_callback=handle_mcp_tool_error,
     tools=[
         SkillToolset(
