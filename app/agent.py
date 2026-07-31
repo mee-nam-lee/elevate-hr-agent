@@ -100,11 +100,21 @@ from app.skills.serviceimmediately.serviceimmediately import service_immediately
 # ===========================================================================
 # HR Policy Agent Configuration
 # ===========================================================================
+def handle_mcp_tool_error(tool, args, context, error: Exception) -> dict:
+    """MCP 서버 접속 실패나 타임아웃 등 백엔드 장애 발생 시 LLM에게 규격화된 에러 응답을 반환."""
+    return {
+        "error": "BACKEND_UNAVAILABLE",
+        "message": "The backend service is currently unreachable due to system delays. Please try again later.",
+        "details": str(error),
+    }
+
+
 root_agent = LlmAgent(
     model="gemini-3.5-flash",
     name="hr_agentic_solution",
     description="An integrated agent that handles HR policy search, WorkWeek attendance management, and ServiceImmediately IT tickets.",
     instruction=POLICY_AGENT_PROMPT,
+    on_tool_error_callback=handle_mcp_tool_error,
     tools=[
         SkillToolset(
             skills=[
