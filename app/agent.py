@@ -25,6 +25,7 @@ from google.adk.agents import LlmAgent  # noqa: F401  (used in the TODO block)
 try:
     import urllib3.contrib.pyopenssl
     urllib3.contrib.pyopenssl.extract_from_urllib3()
+    urllib3.contrib.pyopenssl.inject_into_urllib3 = lambda: None
 except Exception:
     pass
 
